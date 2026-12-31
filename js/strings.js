@@ -1,0 +1,53 @@
+// All interface text lives here, one block per language, so another language can be added later.
+window.STR = {
+  ar: {
+    app: "حلويات", hello: "أهلًا بك 👋", ask: "ماذا سنُحلّي اليوم؟",
+    search: "ابحث عن حلوى أو مكوّن…", all: "الكل",
+    cat_oriental: "شرقي", cat_cake: "كيك", cat_cold: "بارد", cat_western: "غربي", cat_cookies: "بسكويت ومعجنات",
+    f_quick: "سريع", f_healthy: "صحي",
+    today: "وصفة اليوم", count: "{n} وصفة", picks: "مختارات لك", see_all: "عرض الكل",
+    cook_now: "اطبخها الآن", minutes: "{n} دقيقة", hours: "{h} ساعة", hours_min: "{h} س {m} د",
+    people: "{n} أشخاص", person1: "شخص واحد", person2: "شخصان",
+    d1: "سهلة", d2: "متوسطة", d3: "متقدمة",
+    nav_home: "الرئيسية", nav_search: "بحث", nav_fav: "المفضلة", nav_cats: "الأقسام",
+    serves: "عدد الأشخاص", ingredients: "المقادير", steps: "الخطوات",
+    start_cook: "ابدأ وضع الطبخ", step_n: "الخطوة {i} من {n}", prev: "السابق", next: "التالي", finish: "انتهيت 🎉",
+    exit: "إغلاق", timer: "مؤقت {t}", timer_done: "انتهى الوقت ⏰",
+    fav_add: "أُضيفت إلى المفضلة", fav_del: "أُزيلت من المفضلة",
+    fav_empty: "لم تحفظ أي وصفة بعد.\nاضغط ♡ على أي وصفة لتجدها هنا.",
+    no_results: "لا توجد نتائج لـ «{q}».\nجرّب اسم حلوى أو مكوّنًا آخر.",
+    results: "{n} نتيجة", recent: "عمليات البحث الأخيرة", clear: "مسح",
+    cats_title: "الأقسام", loading_err: "تعذّر تحميل الوصفات. تحقّق من الاتصال بالإنترنت ثم أعد المحاولة.",
+    retry: "إعادة المحاولة", share: "مشاركة", copied: "نُسخ الرابط",
+    to_taste: "حسب الرغبة", tip: "نصيحة",
+    u_g: "غ", u_kg: "كغ", u_ml: "مل", u_l: "لتر", u_cup: "كوب", u_tbsp: "ملعقة كبيرة", u_tsp: "ملعقة صغيرة",
+    u_pc: "", u_pinch: "رشة", u_pack: "علبة", u_can: "علبة",
+    // plural used for 3 to 10 (Arabic counting)
+    u_cup_pl: "أكواب", u_tbsp_pl: "ملاعق كبيرة", u_tsp_pl: "ملاعق صغيرة", u_pinch_pl: "رشات", u_pack_pl: "علب", u_can_pl: "علب",
+    lang_btn: "EN", offline: "تعمل الآن دون اتصال"
+  },
+  en: {
+    app: "Halawiyat", hello: "Hello 👋", ask: "What sweet shall we make today?",
+    search: "Search a dessert or ingredient…", all: "All",
+    cat_oriental: "Middle Eastern", cat_cake: "Cakes", cat_cold: "Chilled", cat_western: "Western", cat_cookies: "Cookies & pastry",
+    f_quick: "Quick", f_healthy: "Healthy",
+    today: "Recipe of the day", count: "{n} recipes", picks: "Picked for you", see_all: "See all",
+    cook_now: "Cook it now", minutes: "{n} min", hours: "{h} h", hours_min: "{h} h {m} min",
+    people: "{n} people", person1: "1 person", person2: "2 people",
+    d1: "Easy", d2: "Medium", d3: "Advanced",
+    nav_home: "Home", nav_search: "Search", nav_fav: "Favourites", nav_cats: "Categories",
+    serves: "Servings", ingredients: "Ingredients", steps: "Steps",
+    start_cook: "Start cooking mode", step_n: "Step {i} of {n}", prev: "Back", next: "Next", finish: "Done 🎉",
+    exit: "Close", timer: "Timer {t}", timer_done: "Time's up ⏰",
+    fav_add: "Added to favourites", fav_del: "Removed from favourites",
+    fav_empty: "No saved recipes yet.\nTap ♡ on any recipe to find it here.",
+    no_results: "No results for “{q}”.\nTry another dessert or ingredient.",
+    results: "{n} results", recent: "Recent searches", clear: "Clear",
+    cats_title: "Categories", loading_err: "Couldn't load the recipes. Check your internet connection and try again.",
+    retry: "Try again", share: "Share", copied: "Link copied",
+    to_taste: "to taste", tip: "Tip",
+    u_g: "g", u_kg: "kg", u_ml: "ml", u_l: "L", u_cup: "cup", u_tbsp: "tbsp", u_tsp: "tsp",
+    u_pc: "", u_pinch: "pinch", u_pack: "pack", u_can: "can",
+    lang_btn: "ع", offline: "Working offline"
+  }
+};
