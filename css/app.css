@@ -109,3 +109,4 @@ ol.steps li:before{content:counter(s);flex:none;width:28px;height:28px;border-ra
 .skel{height:190px;margin:20px;border-radius:var(--r);background:linear-gradient(90deg,var(--chip),#fff,var(--chip));background-size:200% 100%;animation:sk 1.2s infinite}
 @keyframes sk{to{background-position:-200% 0}}
 @media (min-width:900px){#app{max-width:980px}.list{grid-template-columns:repeat(2,minmax(0,1fr))}.grid2{grid-template-columns:repeat(3,1fr)}.rh{border-radius:0 0 28px 28px}}
+.more{display:block;margin:16px 20px 8px;width:calc(100% - 40px);padding:14px;border-radius:16px;background:var(--chip);color:var(--acc);font-weight:700;font-size:15px}

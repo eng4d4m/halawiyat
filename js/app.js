@@ -11,6 +11,7 @@
   var CATS = ["oriental", "cake", "cold", "western", "cookies"];
   var FILTERS = ["all", "oriental", "cake", "cold", "western", "cookies", "quick", "healthy"];
   var chipSel = "all";
+  var shown = 0; // how many home-list recipes are visible; 0 means the default for the current chip
 
   // ---------------------------------------------------------------- helpers
   function T(k, v) {
@@ -145,15 +146,19 @@
   // ---------------------------------------------------------------- views
   function home() {
     var d = daily();
-    var list = chipSel === "all" ? picks(8) : R.filter(function (r) { return match(r, chipSel); });
+    var all;
+    if (chipSel === "all") { var p = picks(8); all = p.concat(R.filter(function (r) { return p.indexOf(r) < 0; })); }
+    else all = R.filter(function (r) { return match(r, chipSel); });
+    var n = shown || (chipSel === "all" ? 8 : 20), list = all.slice(0, n);
     return '<div class="view"><div class="top"><div><div class="hello">' + esc(T("hello")) + '</div><div class="title h">' + esc(T("ask")) + "</div></div>" + langBtn() + "</div>" +
       '<a class="search" href="#/search">' + ICON.search + '<input readonly tabindex="-1" placeholder="' + esc(T("search")) + '"></a>' + chips(chipSel) +
       (chipSel === "all" ? '<div class="sec"><span class="h">' + esc(T("today")) + "</span><span>" + esc(T("count", { n: R.length })) + "</span></div>" +
         '<a class="hero" href="#/r/' + d.id + '"><div class="tx"><b class="h">' + esc(L(d.t)) + "</b><small>" + esc(fmtTime(d.time) + " • " + fmtPeople(d.serves)) +
         '</small><span class="badge">' + esc(T("cook_now")) + "</span></div>" + art(d) + "</a>" +
         '<div class="sec"><span class="h">' + esc(T("picks")) + '</span><a href="#/cats">' + esc(T("see_all")) + "</a></div>"
-        : '<div class="sec"><span class="h">' + esc(T(chipSel === "quick" || chipSel === "healthy" ? "f_" + chipSel : "cat_" + chipSel)) + "</span><span>" + esc(T("count", { n: list.length })) + "</span></div>") +
-      '<div class="list">' + list.map(item).join("") + "</div></div>" + nav("home");
+        : '<div class="sec"><span class="h">' + esc(T(chipSel === "quick" || chipSel === "healthy" ? "f_" + chipSel : "cat_" + chipSel)) + "</span><span>" + esc(T("count", { n: all.length })) + "</span></div>") +
+      '<div class="list">' + list.map(item).join("") + "</div>" +
+      (n < all.length ? '<button class="more" data-more="' + n + '">' + esc(T("show_more")) + "</button>" : "") + "</div>" + nav("home");
   }
   function search(q) {
     q = q || "";
@@ -172,14 +177,14 @@
   function favView() {
     var list = favs.map(function (id) { return byId[id]; }).filter(Boolean);
     return '<div class="view"><div class="top"><div class="title h">' + esc(T("nav_fav")) + "</div>" + langBtn() + "</div>" +
-      (list.length ? '<div class="sec"><span>' + esc(T("count", { n: list.length })) + '</span></div><div class="list">' + list.map(item).join("") + "</div>"
+      (list.length ? '<div class="sec"><span>' + esc(T("count", { n: all.length })) + '</span></div><div class="list">' + list.map(item).join("") + "</div>"
         : '<div class="empty"><span class="big">♡</span>' + esc(T("fav_empty")).replace(/\n/g, "<br>") + "</div>") + "</div>" + nav("fav");
   }
   function catsView() {
     var tiles = CATS.concat(["quick", "healthy"]).map(function (c) {
       var list = R.filter(function (r) { return match(r, c); });
       var sample = list[0] || R[0];
-      return '<button class="catcard" style="background:' + tone(sample) + '" data-cat="' + c + '"><b>' + esc(T((c === "quick" || c === "healthy" ? "f_" : "cat_") + c)) + "</b><span>" + esc(T("count", { n: list.length })) + "</span>" + art(sample) + "</button>";
+      return '<button class="catcard" style="background:' + tone(sample) + '" data-cat="' + c + '"><b>' + esc(T((c === "quick" || c === "healthy" ? "f_" : "cat_") + c)) + "</b><span>" + esc(T("count", { n: all.length })) + "</span>" + art(sample) + "</button>";
     }).join("");
     return '<div class="view"><div class="top"><div class="title h">' + esc(T("cats_title")) + "</div>" + langBtn() + '</div><div class="sec"></div><div class="grid2">' + tiles + "</div></div>" + nav("cats");
   }
@@ -324,7 +329,7 @@
     LS.setItem("recent", JSON.stringify(recent));
   });
   document.addEventListener("click", function (e) {
-    var t = e.target.closest("[data-fav],[data-go],[data-chip],[data-lang],[data-cat],[data-sv],[data-tab],[data-chk],[data-cook],[data-timer],[data-share],[data-back],[data-q],[data-clear]");
+    var t = e.target.closest("[data-fav],[data-go],[data-chip],[data-lang],[data-cat],[data-sv],[data-tab],[data-chk],[data-cook],[data-timer],[data-share],[data-back],[data-q],[data-clear],[data-more]");
     if (!t || t.closest(".cook")) return;
     if (t.hasAttribute("data-fav")) {
       e.preventDefault(); e.stopPropagation();
@@ -333,8 +338,9 @@
       LS.setItem("favs", JSON.stringify(favs)); t.textContent = favs.indexOf(id) >= 0 ? "♥" : "♡";
       if (location.hash === "#/fav") route();
     } else if (t.hasAttribute("data-go")) location.hash = t.getAttribute("data-go");
-    else if (t.hasAttribute("data-chip")) { chipSel = t.getAttribute("data-chip"); route(); }
-    else if (t.hasAttribute("data-cat")) { chipSel = t.getAttribute("data-cat"); location.hash = "#/"; route(); window.scrollTo(0, 0); }
+    else if (t.hasAttribute("data-chip")) { chipSel = t.getAttribute("data-chip"); shown = 0; route(); }
+    else if (t.hasAttribute("data-more")) { shown = +t.getAttribute("data-more") + 20; route(); }
+    else if (t.hasAttribute("data-cat")) { chipSel = t.getAttribute("data-cat"); shown = 0; location.hash = "#/"; route(); window.scrollTo(0, 0); }
     else if (t.hasAttribute("data-lang")) { lang = lang === "ar" ? "en" : "ar"; LS.setItem("lang", lang); route(); }
     else if (t.hasAttribute("data-sv")) { servings = Math.max(1, Math.min(40, servings + +t.getAttribute("data-sv"))); keepScroll(route); }
     else if (t.hasAttribute("data-tab")) { tab = t.getAttribute("data-tab"); keepScroll(route); }
